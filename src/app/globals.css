@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------
+   Theme Variables — Modern Tech Data Analyst Aesthetic
+   Light: Crisp porcelain slate + deep teal + warm amber
+   Dark: Deep obsidian navy + luminous cyan-teal + glowing amber
+---------------------------------------------------------------- */
+:root,
+html[data-theme="light"] {
+  --font-space: "Space Grotesk", system-ui, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-jetbrains: "JetBrains Mono", ui-monospace, monospace;
+  --bg: #f6f8fb;
+  --bg-alt: #eef2f7;
+  --surface: #ffffff;
+  --surface-elevated: #f9fbfe;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent: #0f766e;
+  --accent-bright: #14b8a6;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --accent-amber: #d97706;
+  --accent-amber-soft: rgba(217, 119, 6, 0.12);
+  --accent-emerald: #059669;
+  --accent-rose: #e11d48;
+  --code-bg: #0b1220;
+  --code-text: #e2e8f0;
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --shadow-card: 0 12px 32px -16px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-glow: 0 0 0 1px rgba(15, 118, 110, 0.2), 0 20px 44px -20px rgba(15, 118, 110, 0.28);
+}
+
+html[data-theme="dark"] {
+  --bg: #060a12;
+  --bg-alt: #0b1120;
+  --surface: #0f172a;
+  --surface-elevated: #141f36;
+  --surface-glass: rgba(11, 17, 32, 0.76);
+  --border: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #14b8a6;
+  --accent-bright: #2dd4bf;
+  --accent-soft: rgba(20, 184, 166, 0.13);
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+  --accent-emerald: #34d399;
+  --accent-rose: #fb7185;
+  --code-bg: #05080f;
+  --code-text: #e2e8f0;
+  --grid-line: rgba(148, 163, 184, 0.055);
+  --shadow-card: 0 18px 42px -20px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 0 1px rgba(45, 212, 191, 0.24), 0 22px 48px -20px rgba(20, 184, 166, 0.28);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-space), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-space), "Space Grotesk", system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Subtle tech dot/grid background */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* Code syntax highlighting tokens */
+.tok-kw {
+  color: #38bdf8;
+  font-weight: 600;
+}
+.tok-fn {
+  color: #fbbf24;
+}
+.tok-str {
+  color: #34d399;
+}
+.tok-num {
+  color: #c084fc;
+}
+.tok-cmt {
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Infinite smooth dual-row marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track-left,
+.marquee-wrapper:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* Edge fade for marquee */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Subtle border pulse for animated skill cards */
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.65;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right,
+  .animate-pulse-dot {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Print-only 1-page resume */
+.print-resume {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 13mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-resume {
+    display: block !important;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    color: #111827;
+    font-size: 9.5pt;
+    line-height: 1.42;
+  }
+
+  .pr-header {
+    text-align: center;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 8px;
+    margin-bottom: 11px;
+  }
+
+  .pr-header h1 {
+    font-size: 19pt;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .pr-role {
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #0f766e;
+    margin: 2px 0 4px;
+  }
+
+  .pr-contact {
+    font-size: 8.4pt;
+    color: #374151;
+    margin: 1px 0;
+  }
+
+  .pr-section {
+    margin-bottom: 10px;
+  }
+
+  .pr-section h2 {
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #0f766e;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 2px;
+    margin: 0 0 5px;
+  }
+
+  .pr-skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8pt;
+  }
+
+  .pr-skills-table th {
+    text-align: left;
+    width: 195px;
+    padding: 2px 6px 2px 0;
+    vertical-align: top;
+    font-weight: 700;
+  }
+
+  .pr-skills-table td {
+    padding: 2px 0;
+    color: #1f2937;
+  }
+
+  .pr-edu {
+    margin-bottom: 6px;
+  }
+
+  .pr-edu-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.2pt;
+  }
+
+  .pr-section ul {
+    margin: 2px 0 0 16px;
+    padding: 0;
+    list-style: disc;
+    font-size: 8.8pt;
+  }
+}
